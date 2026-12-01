@@ -52,10 +52,23 @@ The OTA SHA-256 is `cda6e79c60a6e0c2574eecf401dc27e644f559a29481e483394baeb89d99
 - Goodix driver `a7252cea545510034cb8f4d459ce43541f698edc`. [Source commit](https://github.com/mxihan/vendor_qcom_opensource_touch-drivers/commit/a7252cea545510034cb8f4d459ce43541f698edc)
 - Image preparation `5dcbbf94f99cc392788058a0a0545ed1828f196b`. [Source commit](https://github.com/mxihan/meizu21pro-droidspaces-kernel/commit/5dcbbf94f99cc392788058a0a0545ed1828f196b)
 
+## December 1, 2026 LTPO variable refresh rate update
+
+Adds runtime LTPO variable refresh rate (ADFR) control across the display
+driver, `hardware/meizu` (`MeizuLtpo` Settings toggle, Quick Settings tile,
+and init property triggers), and device tree (Flyme 12 SurfaceFlinger refresh
+rate timers and `system_ext` SEPolicy).
+
+- Display driver `42672ed033f6d4f242025d68af8b19181dd1330d`. [Source commit](https://github.com/mxihan/vendor_qcom_opensource_display-drivers/commit/42672ed033f6d4f242025d68af8b19181dd1330d)
+- Meizu hardware `94c19ece7ada2fe2bc4de06ef9848f2955b156f0`. [Source commit](https://github.com/mxihan/android_hardware_meizu/commit/94c19ece7ada2fe2bc4de06ef9848f2955b156f0)
+- Device tree `ddd65186b17d2f8139cab905f43bd2c88c35d53b`. [Source commit](https://github.com/mxihan/android_device_meizu_meizu21Pro/commit/ddd65186b17d2f8139cab905f43bd2c88c35d53b)
+- Image preparation `247bf53389ce508b630e46902ea91233e4528abf`. [Source commit](https://github.com/mxihan/meizu21pro-droidspaces-kernel/commit/247bf53389ce508b630e46902ea91233e4528abf)
+
 ## Reuse the pinned source
 
-`source-manifest.lock.xml` pins the Android sources and the Goodix driver
-for the touch sampling update. Initialize a fresh checkout with this manifest.
+`source-manifest.lock.xml` pins the Android sources, Goodix driver, and MSM
+display driver for the touch sampling and LTPO VRR updates. Initialize a fresh
+checkout with this manifest.
 
 ```bash
 repo init -u https://github.com/mxihan/android_manifest.git \
@@ -70,8 +83,8 @@ this manifest. The projects are supplied directly by this manifest.
 Supply the matching proprietary `vendor/meizu` tree and the four base images
 extracted from `PixelOS_meizu21Pro-17.0-20260928-0803.zip`. The preparation
 script verifies the base hashes and stages the vendor boot and module
-images with the rebuilt Goodix driver. The generated device inputs
-are consumed from `device/meizu/meizu21Pro/droidspaces-prebuilt/`.
+images with the rebuilt Goodix and display drivers. The generated device
+inputs are consumed from `device/meizu/meizu21Pro/droidspaces-prebuilt/`.
 
 ```bash
 source build/envsetup.sh
@@ -79,7 +92,8 @@ breakfast meizu21Pro userdebug
 m mkfs.erofs fsck.erofs
 python3 prebuilts/meizu/droidspaces/scripts/prepare_pixelos_prebuilts.py \
   --android-root "$PWD" --base-images /path/to/base-images \
-  --touch-module /path/to/goodix_ts.ko
+  --touch-module /path/to/goodix_ts.ko \
+  --display-module /path/to/msm_drm.ko
 export GOGC=20 GOMEMLIMIT=20GiB GOMAXPROCS=8
 m pixelos -j12
 ```
