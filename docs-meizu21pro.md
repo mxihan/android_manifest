@@ -4,6 +4,7 @@ This branch adds the public Meizu 21 Pro source set used by the PixelOS 17 build
 
 - `mxihan/android_device_meizu_meizu21Pro`
 - `mxihan/android_device_meizu_meizu21Pro-meizucamera`
+- `mxihan/android_hardware_dolby`
 - `mxihan/android_hardware_meizu`
 - `mxihan/android_kernel_meizu_sm8650`
 - `mxihan/meizu21pro-droidspaces-kernel`
@@ -63,6 +64,26 @@ rate timers and `system_ext` SEPolicy).
 - Meizu hardware `94c19ece7ada2fe2bc4de06ef9848f2955b156f0`. [Source commit](https://github.com/mxihan/android_hardware_meizu/commit/94c19ece7ada2fe2bc4de06ef9848f2955b156f0)
 - Device tree `ddd65186b17d2f8139cab905f43bd2c88c35d53b`. [Source commit](https://github.com/mxihan/android_device_meizu_meizu21Pro/commit/ddd65186b17d2f8139cab905f43bd2c88c35d53b)
 - Image preparation `247bf53389ce508b630e46902ea91233e4528abf`. [Source commit](https://github.com/mxihan/meizu21pro-droidspaces-kernel/commit/247bf53389ce508b630e46902ea91233e4528abf)
+
+## December 21, 2026 PixelOS 17.2 QPR2 and Dolby Atmos update
+
+Upgrades the manifest base to PixelOS `seventeen-qpr2` (`CP4A.261205.010`,
+Android SDK 37, security patch `2026-12-05`) and adds Dolby Atmos DAX 3.7 HAL
+and `LunarisDolby` UI integration while retaining the GKI 6.1 DroidSpaces
+kernel, KernelSU `init_boot` patching, LTPO variable refresh rate, touch
+sampling, signal bar, Bluetooth audio, and IR fixes.
+
+The full A/B OTA `PixelOS_meizu21Pro-17.2-20261220-2235-LunarisDolby.zip` uses
+Android incremental version `1797806150` and SHA-256
+`855bbed6cb0c632f3a22920c6ad633720903242d3e1e47169feda172aff55547`.
+
+| Repository | Branch | Commit | Updated changes |
+| --- | --- | --- | --- |
+| `mxihan/android_device_meizu_meizu21Pro` | `pixelos17-droidspaces` | `6d8903795ec433b7e895b59aeb79751095139c97` | QPR2 build compatibility, Dolby Atmos DAX 3.7 HAL, `LunarisDolby`, audio effects, and C2 audio codec declarations |
+| `mxihan/android_hardware_dolby` | `pixelos17-droidspaces` | `1f6a5ac65b4ab76c95087a6c7b593515b822e199` | DAX 3.7 HAL and `LunarisDolby` adaptation for Meizu 21 Pro PixelOS 17.2 |
+| `mxihan/android_build` | `pixelos17-qpr2-droidspaces` | `91cd57bdc976d442673ef6ad190ea0b859ddaee5` | KernelSU `init_boot` patching before AVB and retention in `target-files` on `seventeen-qpr2` |
+| `mxihan/android_build_soong` | `pixelos17-qpr2-droidspaces` | `510fbb9473ea1eab27e0f0693600385abda83c2d` | Forward explicit Go host memory and concurrency settings on `seventeen-qpr2` |
+| `mxihan/android_packages_apps_CarrierConfig` | `pixelos17-qpr2-droidspaces` | `fbef4f3be394de74d155e5709aa34fe977d3b578` | Provider version 2 to refresh signal thresholds after a retained-data upgrade on `26Q4-release` |
 
 ## Reuse the pinned source
 
