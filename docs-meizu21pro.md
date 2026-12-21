@@ -77,10 +77,12 @@ The full A/B OTA `PixelOS_meizu21Pro-17.2-20261220-2235-LunarisDolby.zip` uses
 Android incremental version `1797806150` and SHA-256
 `855bbed6cb0c632f3a22920c6ad633720903242d3e1e47169feda172aff55547`.
 
+The follow-up OTA `PixelOS_meizu21Pro-17.2-20261220-2235-LunarisDolby-PregainFix.zip` (SHA-256 `7bc783348c1ea477e2176e616174b0a952c09a3d11db93381a7560d93f7053ad`) pins `android_hardware_dolby` at the commit below. It fixes the `Dolby Pregain H` thread busy loop caused by the prebuilt Dolby libraries resolving to the Android 17 `libstagefright_foundation.so` (incompatible `AHandler` layout) instead of the Android 13 `libstagefright_foundation-v33`.
+
 | Repository | Branch | Commit | Updated changes |
 | --- | --- | --- | --- |
 | `mxihan/android_device_meizu_meizu21Pro` | `pixelos17-droidspaces` | `6d8903795ec433b7e895b59aeb79751095139c97` | QPR2 build compatibility, Dolby Atmos DAX 3.7 HAL, `LunarisDolby`, audio effects, and C2 audio codec declarations |
-| `mxihan/android_hardware_dolby` | `pixelos17-droidspaces` | `1f6a5ac65b4ab76c95087a6c7b593515b822e199` | DAX 3.7 HAL and `LunarisDolby` adaptation for Meizu 21 Pro PixelOS 17.2 |
+| `mxihan/android_hardware_dolby` | `pixelos17-droidspaces` | `43f7ba3e96bbe419a259fbc6e8de22621ba9ddcd` | DAX 3.7 HAL and `LunarisDolby` adaptation for Meizu 21 Pro PixelOS 17.2; prebuilt libs relinked against `libstagefright_foundation-v33` (fixes `Dolby Pregain H` busy loop) |
 | `mxihan/android_build` | `pixelos17-qpr2-droidspaces` | `91cd57bdc976d442673ef6ad190ea0b859ddaee5` | KernelSU `init_boot` patching before AVB and retention in `target-files` on `seventeen-qpr2` |
 | `mxihan/android_build_soong` | `pixelos17-qpr2-droidspaces` | `510fbb9473ea1eab27e0f0693600385abda83c2d` | Forward explicit Go host memory and concurrency settings on `seventeen-qpr2` |
 | `mxihan/android_packages_apps_CarrierConfig` | `pixelos17-qpr2-droidspaces` | `fbef4f3be394de74d155e5709aa34fe977d3b578` | Provider version 2 to refresh signal thresholds after a retained-data upgrade on `26Q4-release` |
