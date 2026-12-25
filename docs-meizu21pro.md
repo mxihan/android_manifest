@@ -87,6 +87,26 @@ The follow-up OTA `PixelOS_meizu21Pro-17.2-20261220-2235-LunarisDolby-PregainFix
 | `mxihan/android_build_soong` | `pixelos17-qpr2-droidspaces` | `510fbb9473ea1eab27e0f0693600385abda83c2d` | Forward explicit Go host memory and concurrency settings on `seventeen-qpr2` |
 | `mxihan/android_packages_apps_CarrierConfig` | `pixelos17-qpr2-droidspaces` | `fbef4f3be394de74d155e5709aa34fe977d3b578` | Provider version 2 to refresh signal thresholds after a retained-data upgrade on `26Q4-release` |
 
+## December 25, 2026 camera video and KernelSU update
+
+The PixelOS 17.2 QPR2 full A/B OTA
+`PixelOS_meizu21Pro-17.2-20261220-2235-CameraVideoFix-KSU3.3.2.zip`
+retains incremental version `1797806150` and the Dolby Pregain fix.
+Its SHA-256 is `b1cfe8c0a5188b8c74577215503584ecdb6f2db73e737bdda2bb9477c9dee89f`.
+The payload includes all 14 partitions, including PixelOS Recovery and
+`init_boot`, and requires no source partition images.
+
+| Repository | Branch | Commit | Changes |
+| --- | --- | --- | --- |
+| `mxihan/android_device_meizu_meizu21Pro-meizucamera` | `seventeen` | `f82b2f42794799af0da7e4602db4e0653d9e328f` | Use the Android framework SurfaceTexture for MeizuCamera preview callbacks when switching video modes |
+| `mxihan/meizu21pro-droidspaces-kernel` | `main` | `c7104eb0eefc7bfb315da59f9a2b2451cfd5cab4` | Pin KernelSU v3.3.2 host tools, arm64 init and android14-6.1 LKM |
+
+For an existing vendor tree, re-extract the supported MeizuCamera package
+with the pinned camera project or supply a vendor tree that already includes
+this fix. Build it as a privileged system app so it can load the system
+offline postprocessing library. Stage fresh KernelSU inputs before building
+if the local `droidspaces-prebuilt` directory still contains v3.3.1.
+
 ## Reuse the pinned source
 
 `source-manifest.lock.xml` pins the Android sources, Goodix driver, and MSM

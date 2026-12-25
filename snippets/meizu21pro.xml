@@ -6,7 +6,7 @@
   <remote name="meizu-kernel" fetch="https://github.com/meizu-8650-kernel/" />
   <remote name="lineage-meizu" fetch="https://github.com/LineageOS/" />
   <project name="android_device_meizu_meizu21Pro" path="device/meizu/meizu21Pro" remote="mxihan-meizu" revision="6d8903795ec433b7e895b59aeb79751095139c97" clone-depth="1" upstream="refs/heads/pixelos17-droidspaces" />
-  <project name="android_device_meizu_meizu21Pro-meizucamera" path="device/meizu/meizu21Pro-meizucamera" remote="mxihan-meizu" revision="cece1c826ac918ba9691479331c9db93f05bb539" clone-depth="1" upstream="refs/heads/seventeen" />
+  <project name="android_device_meizu_meizu21Pro-meizucamera" path="device/meizu/meizu21Pro-meizucamera" remote="mxihan-meizu" revision="f82b2f42794799af0da7e4602db4e0653d9e328f" clone-depth="1" upstream="refs/heads/seventeen" />
   <project name="android_hardware_dolby" path="hardware/dolby" remote="mxihan-meizu" revision="43f7ba3e96bbe419a259fbc6e8de22621ba9ddcd" clone-depth="1" upstream="refs/heads/pixelos17-droidspaces" />
   <project name="android_hardware_meizu" path="hardware/meizu" remote="mxihan-meizu" revision="94c19ece7ada2fe2bc4de06ef9848f2955b156f0" clone-depth="1" upstream="refs/heads/pixelos17-droidspaces" />
   <project name="android_kernel_meizu_sm8650" path="kernel/meizu/sm8650" remote="mxihan-meizu" revision="ddd872579d674cdd74033a30d37cd8de1286f5f3" clone-depth="1" upstream="refs/heads/pixelos17-droidspaces" />
@@ -49,7 +49,7 @@
   <project name="vendor_qcom_opensource_video-driver" path="kernel/meizu/sm8650-modules/qcom/opensource/video-driver" remote="meizu-kernel" revision="af56965bc38de325e96e595257fc36273eae8a5e" clone-depth="1" />
   <project name="vendor_qcom_opensource_wlan_platform" path="kernel/meizu/sm8650-modules/qcom/opensource/wlan/platform" remote="meizu-kernel" revision="7df491cb7bba89ccf5c5a52950314d07d3bb3d3f" clone-depth="1" />
   <project name="vendor_qcom_opensource_wlan_qcacld-3.0" path="kernel/meizu/sm8650-modules/qcom/opensource/wlan/qcacld-3.0" remote="meizu-kernel" revision="26e5cdcac473923649df458a89161e66b1551e0e" clone-depth="1" />
-  <project name="meizu21pro-droidspaces-kernel" path="prebuilts/meizu/droidspaces" remote="mxihan-meizu" revision="247bf53389ce508b630e46902ea91233e4528abf" clone-depth="1" upstream="refs/heads/main" />
+  <project name="meizu21pro-droidspaces-kernel" path="prebuilts/meizu/droidspaces" remote="mxihan-meizu" revision="c7104eb0eefc7bfb315da59f9a2b2451cfd5cab4" clone-depth="1" upstream="refs/heads/main" />
   <!-- Device build hooks pinned to the validated PixelOS source revisions. -->
   <remove-project name="PixelOS-AOSP/android_build" />
   <project name="android_build" path="build/make" remote="mxihan-meizu" revision="91cd57bdc976d442673ef6ad190ea0b859ddaee5" upstream="refs/heads/pixelos17-qpr2-droidspaces" dest-branch="refs/heads/pixelos17-qpr2-droidspaces" groups="pdk,sysui-studio" clone-depth="1">
